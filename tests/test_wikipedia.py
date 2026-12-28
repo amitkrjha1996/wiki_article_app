@@ -7,6 +7,7 @@ from app.services.wikipedia import (
     FeaturedArticle,
     WikipediaService,
     WikipediaServiceError,
+    clean_display_title,
 )
 
 
@@ -37,7 +38,14 @@ def article_payload():
     return {
         "tfa": {
             "title": "Example article",
+            "displaytitle": (
+                '<span lang="en"><span class="mw-page-title-main">'
+                "Example article</span></span>"
+            ),
             "extract": "A concise summary.",
+            "thumbnail": {
+                "source": "https://upload.wikimedia.org/example.jpg"
+            },
             "content_urls": {
                 "desktop": {"page": "https://en.wikipedia.org/wiki/Example"}
             },
@@ -54,9 +62,15 @@ def test_returns_featured_article():
         "A concise summary.",
         "https://en.wikipedia.org/wiki/Example",
         "January 02, 2025",
+        "https://upload.wikimedia.org/example.jpg",
     )
     assert "/2025/01/02" in session.call[0]
     assert session.call[1]["timeout"] == (3.05, 10.0)
+
+
+def test_display_title_html_is_cleaned():
+    value = '<span lang="en"><b>Ice core</b></span>'
+    assert clean_display_title(value) == "Ice core"
 
 
 def test_missing_article_raises_clear_error():
