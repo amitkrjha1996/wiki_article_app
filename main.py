@@ -97,7 +97,7 @@ class WikiArticleApp(App):
             spacing=dp(12),
         )
         self.refresh_button = Button(
-            text="↻  Refresh article",
+            text="Refresh article",
             background_normal="",
             background_down="",
             background_color=ACCENT_DARK,
@@ -108,7 +108,7 @@ class WikiArticleApp(App):
         self.refresh_button.bind(on_release=lambda *_: self.load_article())
 
         self.open_button = Button(
-            text="Read on Wikipedia  ↗",
+            text="Read on Wikipedia",
             background_normal="",
             background_down="",
             background_color=SURFACE_ALT,
@@ -200,8 +200,6 @@ class WikiArticleApp(App):
             image = AsyncImage(
                 source=article.image_url,
                 size_hint=(1, 1),
-                allow_stretch=True,
-                keep_ratio=True,
             )
             image_frame.add_widget(image)
             self.card.add_widget(image_frame)
