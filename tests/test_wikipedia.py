@@ -3,7 +3,11 @@ from datetime import date
 import pytest
 import requests
 
-from app.services.wikipedia import FeaturedArticle, WikipediaService, WikipediaServiceError
+from app.services.wikipedia import (
+    FeaturedArticle,
+    WikipediaService,
+    WikipediaServiceError,
+)
 
 
 class FakeResponse:
