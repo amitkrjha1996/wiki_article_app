@@ -13,12 +13,8 @@ authors = [{name = "Amit Kumar Jha"}]
 dependencies = ["Kivy==2.3.2", "requests>=2.32.3,<3.0"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0,<9.0", "ruff>=0.6,<1.0"]
+dev = ["pytest>=8.0,<9.0"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
-
-[tool.ruff]
-line-length = 100
-target-version = "py310"
