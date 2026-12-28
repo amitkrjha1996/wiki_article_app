@@ -6,7 +6,6 @@ from html.parser import HTMLParser
 
 import requests
 
-
 API_URL = (
     "https://api.wikimedia.org/feed/v1/wikipedia/en/featured/"
     "{year}/{month:02d}/{day:02d}"

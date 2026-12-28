@@ -18,7 +18,6 @@ from kivy.uix.scrollview import ScrollView
 
 from app.services.wikipedia import WikipediaService, WikipediaServiceError
 
-
 BACKGROUND = (0.035, 0.055, 0.09, 1)
 SURFACE = (0.075, 0.105, 0.16, 1)
 SURFACE_ALT = (0.10, 0.14, 0.21, 1)
